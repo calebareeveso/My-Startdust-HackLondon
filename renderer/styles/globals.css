@@ -1,0 +1,24 @@
+/* Vessel — global styles: fully transparent for Electron overlay */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  /* CRITICAL: transparent so Electron window shows desktop through */
+  background: transparent !important;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#__next {
+  height: 100%;
+  width: 100%;
+  background: transparent !important;
+}

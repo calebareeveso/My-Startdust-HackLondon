@@ -1,0 +1,202 @@
+{
+  "tools": [
+    {
+      "id": "tool_4101kj1aypejf2aa0tapdsnx2t64",
+      "tool_config": {
+        "type": "client",
+        "name": "check_user_recall_answer",
+        "description": "Evaluates the user's answer to a recall question against the stored knowledge base. Call this immediately after the user gives their answer to a question you asked. Wait for the response — it will tell you whether the answer was correct or incorrect with an explanation, which you should then relay to the user.",
+        "response_timeout_secs": 30,
+        "disable_interruptions": false,
+        "force_pre_tool_speech": false,
+        "assignments": [],
+        "tool_call_sound": null,
+        "tool_call_sound_behavior": "auto",
+        "tool_error_handling_mode": "auto",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "user_answer"
+          ],
+          "description": "",
+          "properties": {
+            "user_answer": {
+              "type": "string",
+              "description": "The exact answer the user just gave, transcribed as faithfully as possible.",
+              "enum": null,
+              "is_system_provided": false,
+              "dynamic_variable": "",
+              "constant_value": ""
+            }
+          }
+        },
+        "expects_response": true,
+        "dynamic_variables": {
+          "dynamic_variable_placeholders": {}
+        },
+        "execution_mode": "immediate"
+      },
+      "access_info": {
+        "is_creator": true,
+        "creator_name": "calebareeveso7@gmail.com",
+        "creator_email": "calebareeveso7@gmail.com",
+        "role": "admin"
+      },
+      "usage_stats": {
+        "total_calls": 7,
+        "avg_latency_secs": 3.08
+      }
+    },
+    {
+      "id": "tool_1801kj1ayk1me149jkcs8nt45bkc",
+      "tool_config": {
+        "type": "client",
+        "name": "question_user_recall",
+        "description": "Generates a challenging study question on a given topic using the stored knowledge base. Call this when the user asks to be tested, quizzed, or wants to practice active recall on a subject. Wait for the response — it will contain a question for you to ask the user out loud.",
+        "response_timeout_secs": 30,
+        "disable_interruptions": false,
+        "force_pre_tool_speech": false,
+        "assignments": [],
+        "tool_call_sound": null,
+        "tool_call_sound_behavior": "auto",
+        "tool_error_handling_mode": "auto",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "topic"
+          ],
+          "description": "",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "description": "The subject or topic the user wants to be quizzed on. Example: \"photosynthesis\", \"World War 2\", \"Python decorators\".",
+              "enum": null,
+              "is_system_provided": false,
+              "dynamic_variable": "",
+              "constant_value": ""
+            }
+          }
+        },
+        "expects_response": true,
+        "dynamic_variables": {
+          "dynamic_variable_placeholders": {}
+        },
+        "execution_mode": "immediate"
+      },
+      "access_info": {
+        "is_creator": true,
+        "creator_name": "calebareeveso7@gmail.com",
+        "creator_email": "calebareeveso7@gmail.com",
+        "role": "admin"
+      },
+      "usage_stats": {
+        "total_calls": 8,
+        "avg_latency_secs": 5.67
+      }
+    },
+    {
+      "id": "tool_3501kj14jpe4ep7ayjf0vhvc3vd1",
+      "tool_config": {
+        "type": "client",
+        "name": "retrieve_knowledge",
+        "description": "Searches the persistent knowledge base for information relevant to a query. Call this before answering any question about personal details, memories, preferences, or facts about the user that are not already known in this conversation. Never guess or fabricate — always call this first and wait for the response.",
+        "response_timeout_secs": 20,
+        "disable_interruptions": false,
+        "force_pre_tool_speech": false,
+        "assignments": [],
+        "tool_call_sound": null,
+        "tool_call_sound_behavior": "auto",
+        "tool_error_handling_mode": "auto",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "query"
+          ],
+          "description": "",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "A natural-language question describing what you need to recall. Example: \"What is the user's mother's name?\" or \"What does the user like to do on weekends?\"",
+              "enum": null,
+              "is_system_provided": false,
+              "dynamic_variable": "",
+              "constant_value": ""
+            },
+            "topK": {
+              "type": "number",
+              "description": "Number of results to return. Defaults to 3. Use 5 if broader context is needed.",
+              "enum": null,
+              "is_system_provided": false,
+              "dynamic_variable": "",
+              "constant_value": ""
+            }
+          }
+        },
+        "expects_response": true,
+        "dynamic_variables": {
+          "dynamic_variable_placeholders": {}
+        },
+        "execution_mode": "immediate"
+      },
+      "access_info": {
+        "is_creator": true,
+        "creator_name": "calebareeveso7@gmail.com",
+        "creator_email": "calebareeveso7@gmail.com",
+        "role": "admin"
+      },
+      "usage_stats": {
+        "total_calls": 11,
+        "avg_latency_secs": 0.45
+      }
+    },
+    {
+      "id": "tool_7201kj14eznqeg3ay59qm1xf3vsc",
+      "tool_config": {
+        "type": "client",
+        "name": "add_knowledge",
+        "description": "Stores a piece of information into the persistent knowledge base. Call this whenever the user shares new personal information: a name, a memory, a preference, or any fact about themselves or someone they know. Always call this before acknowledging that you have remembered something. Wait for the response before continuing.",
+        "response_timeout_secs": 20,
+        "disable_interruptions": false,
+        "force_pre_tool_speech": false,
+        "assignments": [],
+        "tool_call_sound": null,
+        "tool_call_sound_behavior": "auto",
+        "tool_error_handling_mode": "auto",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "description": "",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The exact information to store, written as a clear self-contained statement. Example: \"The user's mother's name is Sarah and she lives in Chicago.\" or \"The user prefers dark roast coffee in the morning.\"",
+              "enum": null,
+              "is_system_provided": false,
+              "dynamic_variable": "",
+              "constant_value": ""
+            }
+          }
+        },
+        "expects_response": true,
+        "dynamic_variables": {
+          "dynamic_variable_placeholders": {}
+        },
+        "execution_mode": "immediate"
+      },
+      "access_info": {
+        "is_creator": true,
+        "creator_name": "calebareeveso7@gmail.com",
+        "creator_email": "calebareeveso7@gmail.com",
+        "role": "admin"
+      },
+      "usage_stats": {
+        "total_calls": 10,
+        "avg_latency_secs": 0.21
+      }
+    }
+  ],
+  "next_cursor": null,
+  "has_more": false
+}
